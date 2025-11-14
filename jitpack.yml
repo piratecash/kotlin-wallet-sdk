@@ -1,0 +1,5 @@
+jdk:
+  - openjdk11
+
+install:
+  - ./gradlew -Pgroup=com.github.piratecash -Pversion=$VERSION :wallet-sdk:publishToMavenLocal -x spotlessKotlinApply
