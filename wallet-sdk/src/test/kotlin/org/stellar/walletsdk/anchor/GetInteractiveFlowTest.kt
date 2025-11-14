@@ -6,13 +6,10 @@ import okhttp3.HttpUrl.Companion.toHttpUrl
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertDoesNotThrow
 import org.stellar.walletsdk.*
-import org.stellar.walletsdk.helpers.mapFromTomlFile
-import org.stellar.walletsdk.toml.parseToml
 
 internal class GetInteractiveFlowTest {
   private val wallet = TestWallet
   private val anchor = wallet.anchor(AUTH_HOME_DOMAIN)
-  private val toml = parseToml(mapFromTomlFile("stellar.toml"))
 
   @Test
   fun `get interactive deposit URL`() {
