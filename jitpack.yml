@@ -1,5 +1,6 @@
+# Required: Gradle 8.10 needs Java 17 (JitPack defaults to Java 8)
 jdk:
-  - openjdk11
+  - openjdk17
 
 install:
   - ./gradlew -Pgroup=com.github.piratecash -Pversion=$VERSION :wallet-sdk:publishToMavenLocal -x spotlessKotlinApply
