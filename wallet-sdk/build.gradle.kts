@@ -161,7 +161,13 @@ publishing {
 
   apply<SigningPlugin>()
   configure<SigningExtension> {
-    if (System.getenv("GPG_SIGNING_KEY") == null || System.getenv("GPG_SIGNING_PASSWORD") == null) {
+    // Skip signing on JitPack (detected via JITPACK environment variable)
+    val isJitPack = System.getenv("JITPACK") != null
+
+    if (isJitPack) {
+      println("Running on JitPack - signing disabled")
+      isRequired = false
+    } else if (System.getenv("GPG_SIGNING_KEY") == null || System.getenv("GPG_SIGNING_PASSWORD") == null) {
       println("GPG_SIGNING_KEY and GPG_SIGNING_PASSWORD environment variables are not set.")
       println("Switching to useGpgCmd()")
       useGpgCmd()
