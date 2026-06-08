@@ -2,8 +2,7 @@
 
 package org.stellar.walletsdk.recovery
 
-import kotlinx.datetime.Instant
-import kotlinx.datetime.serializers.InstantIso8601Serializer
+import kotlin.time.Instant
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.UseSerializers
@@ -15,6 +14,7 @@ import org.stellar.walletsdk.horizon.AccountKeyPair
 import org.stellar.walletsdk.horizon.PublicKeyPair
 import org.stellar.walletsdk.horizon.transaction.CommonTransactionBuilder
 import org.stellar.walletsdk.json.AccountAsStringSerializer
+import org.stellar.walletsdk.json.InstantIso8601Serializer
 
 @Serializable internal data class TransactionRequest(val transaction: String)
 

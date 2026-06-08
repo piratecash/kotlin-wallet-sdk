@@ -2,11 +2,11 @@
 
 package org.stellar.walletsdk.anchor
 
-import kotlinx.datetime.Instant
-import kotlinx.datetime.serializers.InstantIso8601Serializer
+import kotlin.time.Instant
 import kotlinx.serialization.*
 import org.stellar.walletsdk.horizon.PublicKeyPair
 import org.stellar.walletsdk.json.AnchorTransactionSerializer
+import org.stellar.walletsdk.json.InstantIso8601Serializer
 import org.stellar.walletsdk.json.NullableAccountAsStringSerializer
 
 /**

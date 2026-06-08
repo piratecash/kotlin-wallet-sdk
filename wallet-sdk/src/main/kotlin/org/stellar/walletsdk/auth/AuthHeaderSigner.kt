@@ -8,9 +8,9 @@ import io.ktor.client.request.*
 import io.ktor.serialization.kotlinx.json.*
 import java.time.Instant
 import java.util.*
+import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
-import kotlinx.datetime.Clock
 import kotlinx.serialization.Serializable
 import org.stellar.walletsdk.horizon.AccountKeyPair
 import org.stellar.walletsdk.horizon.SigningKeyPair

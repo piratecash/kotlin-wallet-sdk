@@ -40,7 +40,7 @@ subprojects {
     }
 
     detekt {
-      toolVersion = "1.22.0"
+      toolVersion = "1.23.7"
       config = files("$rootDir/config/detekt/detekt.yml")
       buildUponDefaultConfig = true
     }
@@ -51,20 +51,25 @@ subprojects {
   }
 
   tasks {
+    withType<JavaCompile> {
+      sourceCompatibility = jvmVersion.toString()
+      targetCompatibility = jvmVersion.toString()
+    }
+
     compileKotlin {
       // Ignore spotless for auto-generated files
       if (subProject.name != "documentation") {
         dependsOn("spotlessKotlinApply")
       }
-      kotlinOptions.jvmTarget = jvmVersion.toString()
       compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
         freeCompilerArgs.add("-opt-in=kotlin.io.encoding.ExperimentalEncodingApi")
       }
     }
 
     compileTestKotlin {
-      kotlinOptions.jvmTarget = jvmVersion.toString()
       compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
         freeCompilerArgs.add("-opt-in=kotlin.io.encoding.ExperimentalEncodingApi")
       }
     }
@@ -73,6 +78,7 @@ subprojects {
   }
 
   tasks.withType<io.gitlab.arturbosch.detekt.Detekt>().configureEach {
+    jvmTarget = jvmVersion.toString()
     reports {
       xml.required.set(false)
       html.required.set(true)

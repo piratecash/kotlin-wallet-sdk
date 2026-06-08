@@ -3,7 +3,9 @@
 package org.stellar.walletsdk.auth
 
 import kotlin.io.encoding.Base64
-import kotlinx.datetime.Instant
+import kotlin.io.encoding.Base64.PaddingOption
+import kotlin.io.encoding.ExperimentalEncodingApi
+import kotlin.time.Instant
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
@@ -53,8 +55,11 @@ data class AuthToken(
   }
 
   companion object {
+    @OptIn(ExperimentalEncodingApi::class)
     fun from(string: String): AuthToken {
-      val parsed = String(Base64.decode(string.split(".")[1]))
+      // JWT uses Base64URL encoding without padding
+      val decoder = Base64.UrlSafe.withPadding(PaddingOption.ABSENT_OPTIONAL)
+      val parsed = String(decoder.decode(string.split(".")[1]))
       val token = parsed.fromJson<AuthToken>()
       token.token = string
       return token

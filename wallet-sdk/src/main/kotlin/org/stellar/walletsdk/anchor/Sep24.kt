@@ -4,8 +4,8 @@ import io.ktor.client.*
 import io.ktor.http.*
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
+import kotlin.time.Instant
 import kotlinx.coroutines.channels.Channel
-import kotlinx.datetime.Instant
 import org.stellar.walletsdk.InteractiveFlowResponse
 import org.stellar.walletsdk.asset.AssetId
 import org.stellar.walletsdk.asset.IssuedAssetId
