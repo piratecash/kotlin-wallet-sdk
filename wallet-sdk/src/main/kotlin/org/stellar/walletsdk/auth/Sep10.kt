@@ -6,7 +6,7 @@ import io.ktor.client.request.*
 import io.ktor.http.*
 import java.math.BigInteger
 import java.util.*
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import mu.KotlinLogging
 import org.stellar.sdk.Network
 import org.stellar.sdk.Transaction

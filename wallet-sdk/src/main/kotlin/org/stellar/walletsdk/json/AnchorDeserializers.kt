@@ -1,6 +1,6 @@
 package org.stellar.walletsdk.json
 
-import kotlinx.datetime.Instant
+import kotlin.time.Instant
 import kotlinx.serialization.*
 import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
@@ -55,4 +55,14 @@ internal object InstantEpochSerializer : KSerializer<Instant> {
   override fun serialize(encoder: Encoder, value: Instant) =
     encoder.encodeLong(value.toEpochMilliseconds() / 1000)
   override fun deserialize(decoder: Decoder) = Instant.fromEpochSeconds(decoder.decodeLong())
+}
+
+// kotlinx-datetime 0.7.x dropped InstantIso8601Serializer (Instant is now a typealias
+// for kotlin.time.Instant). Self-contained replacement so the SDK carries its own
+// ISO-8601 serializer instead of depending on a runtime built-in.
+internal object InstantIso8601Serializer : KSerializer<Instant> {
+  override val descriptor: SerialDescriptor =
+    PrimitiveSerialDescriptor("kotlinx.datetime.Instant", PrimitiveKind.STRING)
+  override fun serialize(encoder: Encoder, value: Instant) = encoder.encodeString(value.toString())
+  override fun deserialize(decoder: Decoder): Instant = Instant.parse(decoder.decodeString())
 }

@@ -73,6 +73,11 @@ tasks.getByName("compileTestIntegrationKotlin") {
   (this as KotlinCompile).kotlinOptions.jvmTarget = JavaVersion.VERSION_11.toString()
 }
 
+// kotlinx-datetime 0.7.x aliases Instant/Clock to the still-experimental kotlin.time API.
+tasks.withType<KotlinCompile>().configureEach {
+  kotlinOptions.freeCompilerArgs += "-opt-in=kotlin.time.ExperimentalTime"
+}
+
 tasks.check.get().dependsOn += testIntegration
 
 val dokkaOutputDir = buildDir.resolve("dokka")
